@@ -7,14 +7,14 @@ h1 {
     color: blue;
 }
 
-button {
-    margin: 5px;
-    padding: 10px;
-    font-size: 16px;
-    cursor: pointer;
+h2 {
+    margin-top: 20px;
 }
 
-p {
+#feestdagOutput {
     margin-top: 10px;
     font-size: 18px;
+    border: 1px solid black;
+    padding: 10px;
+    width: 300px;
 }
