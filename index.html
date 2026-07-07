@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <title>Steen Papier Schaar</title>
+    <title>Dashboard - Urenregistratie</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -13,119 +13,61 @@
             color: blue;
         }
 
-        button {
-            margin: 5px;
-            padding: 10px;
-            font-size: 16px;
-            cursor: pointer;
+        h2 {
+            margin-top: 20px;
         }
 
-        p {
+        #feestdagOutput {
             margin-top: 10px;
             font-size: 18px;
+            border: 1px solid black;
+            padding: 10px;
+            width: 300px;
         }
     </style>
 </head>
 <body>
 
-    <h1>Steen Papier Schaar</h1>
+    <h1>Dashboard</h1>
 
-    <button id="btnSteen">Steen</button>
-    <button id="btnPapier">Papier</button>
-    <button id="btnSchaar">Schaar</button>
-
-    <p>Jouw keuze: <span id="spelerOutput"></span></p>
-    <p>Computer keuze: <span id="computerOutput"></span></p>
-    <p>Resultaat: <span id="resultaatOutput"></span></p>
+    <h2>Eerstvolgende feestdag in Nederland</h2>
+    <div id="feestdagOutput">Laden...</div>
 
     <script>
-        const btnSteen = document.querySelector("#btnSteen");
-        const btnPapier = document.querySelector("#btnPapier");
-        const btnSchaar = document.querySelector("#btnSchaar");
+        const feestdagOutput = document.querySelector("#feestdagOutput");
 
-        const spelerOutput = document.querySelector("#spelerOutput");
-        const computerOutput = document.querySelector("#computerOutput");
-        const resultaatOutput = document.querySelector("#resultaatOutput");
+        const huidigJaar = new Date().getFullYear();
+        const url = "https://date.nager.at/api/v3/PublicHolidays/" + huidigJaar + "/NL";
 
-        let spelerKeuze;
+        fetch(url)
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(data) {
+                const vandaag = new Date();
 
-        btnSteen.addEventListener("click", function(event) {
-            spelerKeuze = "steen";
-            spelerOutput.innerHTML = spelerKeuze;
+                // zoek de eerstvolgende feestdag
+                let eerstvolgende = null;
 
-            const getal = Math.floor(Math.random() * 3) + 1;
-            let computerKeuze;
+                for (let i = 0; i < data.length; i++) {
+                    const feestdagDatum = new Date(data[i].date);
 
-            if (getal === 1) {
-                computerKeuze = "steen";
-            } else if (getal === 2) {
-                computerKeuze = "papier";
-            } else {
-                computerKeuze = "schaar";
-            }
+                    if (feestdagDatum >= vandaag) {
+                        eerstvolgende = data[i];
+                        break;
+                    }
+                }
 
-            computerOutput.innerHTML = computerKeuze;
-
-            if (spelerKeuze === computerKeuze) {
-                resultaatOutput.innerHTML = "Gelijkspel!";
-            } else if (spelerKeuze === "steen" && computerKeuze === "schaar") {
-                resultaatOutput.innerHTML = "Jij wint!";
-            } else {
-                resultaatOutput.innerHTML = "Computer wint!";
-            }
-        });
-
-        btnPapier.addEventListener("click", function(event) {
-            spelerKeuze = "papier";
-            spelerOutput.innerHTML = spelerKeuze;
-
-            const getal = Math.floor(Math.random() * 3) + 1;
-            let computerKeuze;
-
-            if (getal === 1) {
-                computerKeuze = "steen";
-            } else if (getal === 2) {
-                computerKeuze = "papier";
-            } else {
-                computerKeuze = "schaar";
-            }
-
-            computerOutput.innerHTML = computerKeuze;
-
-            if (spelerKeuze === computerKeuze) {
-                resultaatOutput.innerHTML = "Gelijkspel!";
-            } else if (spelerKeuze === "papier" && computerKeuze === "steen") {
-                resultaatOutput.innerHTML = "Jij wint!";
-            } else {
-                resultaatOutput.innerHTML = "Computer wint!";
-            }
-        });
-
-        btnSchaar.addEventListener("click", function(event) {
-            spelerKeuze = "schaar";
-            spelerOutput.innerHTML = spelerKeuze;
-
-            const getal = Math.floor(Math.random() * 3) + 1;
-            let computerKeuze;
-
-            if (getal === 1) {
-                computerKeuze = "steen";
-            } else if (getal === 2) {
-                computerKeuze = "papier";
-            } else {
-                computerKeuze = "schaar";
-            }
-
-            computerOutput.innerHTML = computerKeuze;
-
-            if (spelerKeuze === computerKeuze) {
-                resultaatOutput.innerHTML = "Gelijkspel!";
-            } else if (spelerKeuze === "schaar" && computerKeuze === "papier") {
-                resultaatOutput.innerHTML = "Jij wint!";
-            } else {
-                resultaatOutput.innerHTML = "Computer wint!";
-            }
-        });
+                if (eerstvolgende !== null) {
+                    feestdagOutput.innerHTML = eerstvolgende.localName + " - " + eerstvolgende.date;
+                } else {
+                    feestdagOutput.innerHTML = "Geen feestdagen meer dit jaar.";
+                }
+            })
+            .catch(function(error) {
+                feestdagOutput.innerHTML = "Er is iets fout gegaan.";
+                console.log(error);
+            });
     </script>
 </body>
 </html>
