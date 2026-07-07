@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Steen Papier Schaar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            color: blue;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        p {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Steen Papier Schaar</h1>
+
+    <button id="btnSteen">Steen</button>
+    <button id="btnPapier">Papier</button>
+    <button id="btnSchaar">Schaar</button>
+
+    <p>Jouw keuze: <span id="spelerOutput"></span></p>
+    <p>Computer keuze: <span id="computerOutput"></span></p>
+    <p>Resultaat: <span id="resultaatOutput"></span></p>
+
+    <script>
+        const btnSteen = document.querySelector("#btnSteen");
+        const btnPapier = document.querySelector("#btnPapier");
+        const btnSchaar = document.querySelector("#btnSchaar");
+
+        const spelerOutput = document.querySelector("#spelerOutput");
+        const computerOutput = document.querySelector("#computerOutput");
+        const resultaatOutput = document.querySelector("#resultaatOutput");
+
+        let spelerKeuze;
+
+        btnSteen.addEventListener("click", function(event) {
+            spelerKeuze = "steen";
+            spelerOutput.innerHTML = spelerKeuze;
+
+            const getal = Math.floor(Math.random() * 3) + 1;
+            let computerKeuze;
+
+            if (getal === 1) {
+                computerKeuze = "steen";
+            } else if (getal === 2) {
+                computerKeuze = "papier";
+            } else {
+                computerKeuze = "schaar";
+            }
+
+            computerOutput.innerHTML = computerKeuze;
+
+            if (spelerKeuze === computerKeuze) {
+                resultaatOutput.innerHTML = "Gelijkspel!";
+            } else if (spelerKeuze === "steen" && computerKeuze === "schaar") {
+                resultaatOutput.innerHTML = "Jij wint!";
+            } else {
+                resultaatOutput.innerHTML = "Computer wint!";
+            }
+        });
+
+        btnPapier.addEventListener("click", function(event) {
+            spelerKeuze = "papier";
+            spelerOutput.innerHTML = spelerKeuze;
+
+            const getal = Math.floor(Math.random() * 3) + 1;
+            let computerKeuze;
+
+            if (getal === 1) {
+                computerKeuze = "steen";
+            } else if (getal === 2) {
+                computerKeuze = "papier";
+            } else {
+                computerKeuze = "schaar";
+            }
+
+            computerOutput.innerHTML = computerKeuze;
+
+            if (spelerKeuze === computerKeuze) {
+                resultaatOutput.innerHTML = "Gelijkspel!";
+            } else if (spelerKeuze === "papier" && computerKeuze === "steen") {
+                resultaatOutput.innerHTML = "Jij wint!";
+            } else {
+                resultaatOutput.innerHTML = "Computer wint!";
+            }
+        });
+
+        btnSchaar.addEventListener("click", function(event) {
+            spelerKeuze = "schaar";
+            spelerOutput.innerHTML = spelerKeuze;
+
+            const getal = Math.floor(Math.random() * 3) + 1;
+            let computerKeuze;
+
+            if (getal === 1) {
+                computerKeuze = "steen";
+            } else if (getal === 2) {
+                computerKeuze = "papier";
+            } else {
+                computerKeuze = "schaar";
+            }
+
+            computerOutput.innerHTML = computerKeuze;
+
+            if (spelerKeuze === computerKeuze) {
+                resultaatOutput.innerHTML = "Gelijkspel!";
+            } else if (spelerKeuze === "schaar" && computerKeuze === "papier") {
+                resultaatOutput.innerHTML = "Jij wint!";
+            } else {
+                resultaatOutput.innerHTML = "Computer wint!";
+            }
+        });
+    </script>
+</body>
+</html>
